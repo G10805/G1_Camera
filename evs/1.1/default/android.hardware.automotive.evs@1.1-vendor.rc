@@ -1,0 +1,10 @@
+service evs_driver /vendor/bin/hw/android.hardware.automotive.evs@1.1-vendor
+    class hal
+    priority -20
+    user graphics
+    seclabel u:r:hal_evs_driver:s0
+    group system automotive_evs camera audio sdcard_rw
+    onrestart restart evs_manager
+on post-fs-data
+#EVS shared place
+    mkdir /data/vendor/evs 0771 graphics root
