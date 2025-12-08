@@ -1,0 +1,38 @@
+cc_library_static {
+    name: "LIBPNGEVS",
+    srcs: [
+        "libpng/png.c",
+        "libpng/pngerror.c",
+        "libpng/pngget.c",
+        "libpng/pngmem.c",
+        "libpng/pngpread.c",
+        "libpng/pngread.c",
+        "libpng/pngrio.c",
+        "libpng/pngrtran.c",
+        "libpng/pngrutil.c",
+        "libpng/pngset.c",
+        "libpng/pngtest.c",
+        "libpng/pngtrans.c",
+        "libpng/pngwio.c",
+        "libpng/pngwrite.c",
+        "libpng/pngwtran.c",
+        "libpng/pngwutil.c",
+        "libpng/arm/arm_init.c",
+        "libpng/arm/filter_neon.S",
+        "libpng/arm/filter_neon_intrinsics.c",
+        "libpng/arm/palette_neon_intrinsics.c",
+    ],
+
+
+	shared_libs: [
+	"libz",
+	],
+    cflags: [
+        "-Wno-error",
+        "-Wno-unused-parameter",
+        "-Wformat-extra-args",
+        "-Wself-assign-field",
+        "-Wsign-compare",
+    ],
+}
+

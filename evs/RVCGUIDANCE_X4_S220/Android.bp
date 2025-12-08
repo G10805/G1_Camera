@@ -1,0 +1,52 @@
+cc_library_static {
+    name: "LibRVCGuidance",
+     vendor_available: false,
+    srcs: [
+    
+   "Window/private/src/Window.cpp",
+  //"System/private/src/main.cpp",
+   "System/private/src/SystemRVCAnim.cpp",
+   "RenderClient/private/src/BaseShader.cpp",
+   "RenderClient/private/src/BaseRender.cpp",
+   "RenderClient/private/src/RvcOverlay/RvcOverlay.cpp",
+    ],
+
+
+    shared_libs: [
+        "libbase",
+        "libbinder",
+        "libcutils",
+        "libgui",
+        "libhardware",
+        "libhidlbase",
+        "libhidltransport",
+        "liblog",
+        "libui",
+        "libutils",
+        "libEGL",
+        "libGLESv2",
+        "libxml2",
+        "libtinyxml2",
+       ],
+    include_dirs: [
+        
+    "vendor/visteon/hardware/interfaces/automotive/evs/RVCGUIDANCE_X4_S220/RenderClient/inc",
+    "vendor/visteon/hardware/interfaces/automotive/evs/RVCGUIDANCE_X4_S220/RenderClient/private/inc",
+    "vendor/visteon/hardware/interfaces/automotive/evs/RVCGUIDANCE_X4_S220/System/inc",
+    "vendor/visteon/hardware/interfaces/automotive/evs/RVCGUIDANCE_X4_S220/System/private/inc",
+    "vendor/visteon/hardware/interfaces/automotive/evs/RVCGUIDANCE_X4_S220/Window/inc",
+    "frameworks/native/libs/gui/include/gui/",
+    ],
+    cflags: [
+        "-DLOG_TAG=\"RVCGUIDANCE_X4\"",
+        "-O0",
+        "-g",
+        "-DGL_GLEXT_PROTOTYPES",
+        "-DEGL_EGLEXT_PROTOTYPES",
+        "-Wno-error",
+        "-Wno-unused-parameter",
+        "-Wformat-extra-args",
+        "-Wself-assign-field",
+	"-Wl",
+    ],
+}

@@ -1,0 +1,8 @@
+service evs_driver /system/bin/hw/android.hardware.automotive.evs@1.0-vendor
+    class hal
+    priority -20
+    user graphics
+    seclabel u:r:hal_evs_driver:s0
+    group automotive_evs camera
+    onrestart restart evs_manager
+

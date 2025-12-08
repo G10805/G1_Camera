@@ -1,0 +1,132 @@
+
+/******************************************************************************
+ *                      Copyright Statement
+ *              CONFIDENTIAL VISTEON CORPORATION
+ *
+ *  This is an unpublished work of authorship, which contains trade secrets,
+ *  created in 2017. Visteon Corporation owns all rights to this work and
+ *  intends to maintain it in confidence to preserve its trade secret status.
+ *  Visteon Corporation reserves the right, under the copyright laws of the
+ *  United States or those of any other country that may have jurisdiction,
+ *  to protect this work as an unpublished work, in the event of an inadvertent
+ *  or deliberate unauthorized publication. Visteon Corporation also reserves
+ *  its rights under all copyright laws to protect this work as a published
+ *  work, when appropriate. Those having access to this work may not copy it,
+ *  use it, modify it or disclose the information contained in it without the
+ *  written authorization of Visteon Corporation.
+ *
+ ******************************************************************************
+ *
+ *
+ *
+ *  Author:             chethan TC-->ctc@visteon.com
+ *  Compiler/Assembler:
+ *  Target Hardware:
+ *  Date:               06-06-2023
+ *
+ ******************************************************************************/
+
+#include <string>
+#include "image.h"
+#include <android/log.h>
+
+#define LOG_TAG ("PNG")
+#define LOGI(...) ((void)__android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__))
+#define LOGD(...) ((void)__android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__))
+#define LOGW(...) ((void)__android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__))
+#define LOGE(...) ((void)__android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__))
+
+PNG::PNG(const std::string &file_name) : file_name_(file_name), data_(nullptr),
+										 width_(0), height_(0),
+										 bit_depth_(0), color_type_(0), interlace_type_(0),
+										 compression_type_(0), filter_method_(0)
+{
+	// file_name_=file_name;
+	FILE *fp = fopen(file_name_.c_str(), "rb");
+	if (fp == nullptr)
+	{
+		LOGE("%s is not found.", file_name_.c_str());
+		fclose(fp);
+		return;
+	}
+
+	png_structp png = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
+	if (png == nullptr)
+	{
+		LOGE("png_create_read_struct error.");
+		fclose(fp);
+		return;
+	}
+
+	png_infop info = png_create_info_struct(png);
+	if (info == nullptr)
+	{
+		LOGE("png_create_info_struct error.");
+		png_destroy_read_struct(&png, nullptr, nullptr);
+		fclose(fp);
+		return;
+	}
+
+	if (setjmp(png_jmpbuf(png)))
+	{
+		LOGE("png_jmpbuf error.");
+		png_destroy_read_struct(&png, &info, nullptr);
+		fclose(fp);
+		return;
+	}
+
+	png_init_io(png, fp);
+
+	unsigned int sig_bytes = 0;
+	png_set_sig_bytes(png, sig_bytes);
+
+	png_read_png(png, info, (PNG_TRANSFORM_STRIP_16 | PNG_TRANSFORM_PACKING | PNG_TRANSFORM_EXPAND), nullptr);
+	png_get_IHDR(png, info, &width_, &height_, &bit_depth_, &color_type_, &interlace_type_, &compression_type_, &filter_method_);
+
+	unsigned int row_bytes = png_get_rowbytes(png, info);
+	if (data_ != nullptr)
+	{
+		delete[] data_;
+	}
+	data_ = new unsigned char[row_bytes * height_];
+
+	png_bytepp rows = png_get_rows(png, info);
+	for (uint32_t i = 0; i < height_; ++i)
+	{
+		memcpy(data_ + (row_bytes * i), rows[i], row_bytes);
+	}
+
+	//	png_set_invert_alpha(png);
+
+	png_destroy_read_struct(&png, &info, nullptr);
+}
+
+PNG::~PNG()
+{
+	if (data_)
+		delete[] data_;
+}
+
+unsigned int PNG::get_width()
+{
+	return width_;
+}
+
+unsigned int PNG::get_height()
+{
+	return height_;
+}
+
+unsigned char *PNG::get_data()
+{
+	return data_;
+}
+
+bool PNG::has_alpha()
+{
+	if (color_type_ == PNG_COLOR_TYPE_RGBA)
+	{
+		return true;
+	}
+	return false;
+}

@@ -1,0 +1,80 @@
+// vision core
+
+cc_prebuilt_library_shared {
+    name: "libopencv_core",
+    srcs: ["./libs/libopencv_core.so"],
+    shared_libs: [
+        "libc++_shared_rvc",
+        "liblog",
+        "libz",
+    ],
+
+}
+
+cc_prebuilt_library_shared {
+    name: "libopencv_imgcodecs",
+    srcs: ["./libs/libopencv_imgcodecs.so"],
+    shared_libs: [
+        "libc++_shared_rvc", 
+        "liblog", 
+        "libopencv_core", 
+        "libopencv_imgproc"
+    ],
+
+}
+
+cc_prebuilt_library_shared {
+    name: "libopencv_imgproc",
+    srcs: ["./libs/libopencv_imgproc.so"],
+    shared_libs: [
+          "libc++_shared_rvc",
+          "liblog",
+          "libopencv_core",
+    ],
+
+}
+
+cc_prebuilt_library_shared {
+    name: "libc++_shared_rvc",
+    srcs: ["./libs/libc++_shared.so"],
+    shared_libs: [
+        "liblog",
+    ],
+
+}
+
+cc_prebuilt_library_shared {
+    name: "libGLES_mali_rvc",
+    srcs: ["./libs/libGLES_mali.so"],
+    shared_libs: ["libc++", "libcutils", "liblog", "libutils"],
+
+}
+
+cc_library_static {
+    name: "libvision",
+
+    cflags: ["-std=+c11", "-Wno-error"],
+
+    srcs: [
+            "./glcore/Vision.cpp"
+    ],
+
+    shared_libs: [
+        "libcutils",
+        "libutils",
+        "liblog",
+        "libbinder",
+        "libgui",
+        "libcamera_metadata",
+        "libc++_shared_rvc",
+        "libopencv_core",
+        "libopencv_imgcodecs",
+        "libopencv_imgproc",
+        "libGLES_mali_rvc"
+    ],
+
+    local_include_dirs: [
+            "./external",
+            "./glcore"
+    ],
+}

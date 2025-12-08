@@ -1,0 +1,41 @@
+cc_library_static {
+    name: "LIBEVSPDC",
+    
+    srcs: [
+
+        "pdcRender.cpp",
+        "pdczone.cpp",
+	    //"png.cpp",
+	"TexWrapper.cpp",
+
+    ],
+    cflags: [
+     "-DLOG_TAG=\"LIBEVSPDC_X4\"",
+        "-O0",
+        "-g",
+        "-DGL_GLEXT_PROTOTYPES",
+        "-DEGL_EGLEXT_PROTOTYPES",
+        "-Wno-error",
+        "-Wno-unused-parameter",
+	"-Wl",
+    ],
+
+    shared_libs: [
+        "libcutils",
+        "libEGL",
+        "libGLESv1_CM",
+ 	    "libGLESv2",
+        "libui",
+        "libgui",
+        "libutils",
+	    "liblog",
+	    "libz",
+	"libpng",
+    ],
+  include_dirs: ["vendor/visteon/hardware/interfaces/automotive/evs/EVSPDC_X4",
+    ],
+    
+    
+    
+   
+}

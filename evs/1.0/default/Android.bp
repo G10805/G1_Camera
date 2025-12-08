@@ -1,0 +1,153 @@
+cc_prebuilt_library_shared {
+      name: "libfisheyeopencv1",
+      srcs: ["prebuilt_libs/libopencv_imgcodecs.so"],
+      strip: {
+          none:true,
+      },
+  }
+  cc_prebuilt_library_shared {
+      name: "libfisheyeopencv2",
+      srcs: ["prebuilt_libs/libopencv_imgproc.so"],
+      strip: {
+          none:true,
+      },
+  }
+  cc_prebuilt_library_shared {
+      name: "libfisheyeopencv3",
+      srcs: ["prebuilt_libs/libGLES_mali.so"],
+      strip: {
+          none:true,
+      },
+  }
+  cc_prebuilt_library_shared {
+      name: "libfisheyeopencv4",
+      srcs: ["prebuilt_libs/libc++_shared.so"],
+      strip: {
+          none:true,
+      },
+  }
+  cc_prebuilt_library_shared {
+      name: "libfisheyeopencv",
+      srcs: ["prebuilt_libs/libopencv_core.so"],
+      strip: {
+          none:true,
+      },
+  }
+  cc_binary {
+      name: "android.hardware.automotive.evs@1.0-vendor",
+      defaults: ["hidl_defaults"],
+  //    proprietary: true,
+      relative_install_path: "hw",
+      srcs: [
+          "bufferCopy.cpp",
+          "ConversionAdapter.cpp",
+          "EvsDisplay.cpp",
+          "EvsEnumerator.cpp",
+          "EvsV4lCamera.cpp",
+          "FastRvcHelper.cpp",
+          "GlWrapper.cpp",
+          "service.cpp",
+          "VideoCapture.cpp",
+      ],
+      init_rc: ["android.hardware.automotive.evs@1.0-vendor.rc"],
+
+      shared_libs: [
+          "android.hardware.automotive.evs@1.0",
+          "android.hardware.graphics.bufferqueue@1.0",
+          "libbase",
+          "libbinder",
+          "libcutils",
+          "libgui",
+          "libhardware",
+          "libhidlbase",
+          "libhidltransport",
+          "liblog",
+          "libui",
+          "libutils",
+          "libyuv",
+          "libEGL",
+          "libGLESv2",
+          "libcutils",
+          "libEGL",
+          "libGLESv1_CM",
+          "libGLESv2",
+          "libui",
+          "libgui",
+          "libutils",
+          "liblog",
+          "libz",
+          "libpng",
+        	"libandroid",
+  	      "libnativewindow",
+          "android.hardware.automotive.vehicle@2.0",
+          "android.hardware.automotive.vehicle@2.2",
+          "vendor.visteon.system.vsthostconfiguration@1.0",
+          "libfisheyeopencv1",
+          "libfisheyeopencv2",
+          "libfisheyeopencv3",
+          "libfisheyeopencv4",
+          "libfisheyeopencv"
+      ],
+
+      static_libs: ["LibRVCGuidance","LIBEVSPDC","libvision"],
+
+    include_dirs: [
+      "vendor/visteon/hardware/interfaces/automotive/evs/RVCGUIDANCE_X4_S220/RenderClient/inc",
+      "vendor/visteon/hardware/interfaces/automotive/evs/RVCGUIDANCE_X4_S220/RenderClient/private/inc",
+      "vendor/visteon/hardware/interfaces/automotive/evs/RVCGUIDANCE_X4_S220/System/inc",
+      "vendor/visteon/hardware/interfaces/automotive/evs/RVCGUIDANCE_X4_S220/System/private/inc",
+      "vendor/visteon/hardware/interfaces/automotive/evs/RVCGUIDANCE_X4_S220/Window/inc",
+      "vendor/visteon/hardware/interfaces/automotive/evs/EVSPDC_X4",
+      "vendor/visteon/system/vsthostconfiguration/1.0",
+      "vendor/visteon/hardware/interfaces/automotive/evs/Vision/external/",
+      "vendor/visteon/hardware/interfaces/automotive/evs/Vision/glcore/",
+      ],
+
+
+ 
+
+      cflags: [
+          "-DLOG_NDEBUG=1",
+          "-DLOG_TAG=\"EvsHal\"",
+          "-O0",
+          "-g",
+          "-Wunused-parameter",
+          "-Wsign-compare",
+          "-Wformat-extra-args",
+          "-Wself-assign-field",
+          "-DSUPPORT_CAPTURE_MPLANE=0",
+          "-DSTOP_FAST_RVC",
+          "-DVISION_CORE",
+          "-DGL_GLEXT_PROTOTYPES",
+          "-DEGL_EGLEXT_PROTOTYPES",
+          "-DUSE_HW_CONVERSION",
+          "-DUSE_HW_SCALING",
+          "-DDEBUG_FPS",
+          "-DnWRITE_TO_FILE",
+          "-DPRIMARY_DISPLAY_ID=\"Built-in Screen\"",
+          "-DnSUPPORT_CAM_INSTANCES_WITH_MULTIPLE_CLIENT",
+          "-Wno-error",
+          "-Wreturn-type",
+          "-Wall",
+          "-std=c++11",
+          "-Wformat",
+          "-Wextra",
+          "-Wunused-variable",
+          "-Wextra-tokens",
+          "-Werror",
+          "-Wmissing-declarations",
+          "-Wimplicit-fallthrough",
+          "-Wno-unused-parameter",
+          "-fexceptions",
+          "-Wno-non-virtual-dtor",
+          "-Wno-overloaded-virtual",
+          "-Wsometimes-uninitialized",
+          "-Wimplicit-fallthrough",
+          "-Wdelete-non-virtual-dtor",
+          "-Wsometimes-uninitialized",
+          "-Wsign-compare",
+          "-Waddress-of-packed-member",
+          "-Wignored-qualifiers"
+      ],
+
+  }
