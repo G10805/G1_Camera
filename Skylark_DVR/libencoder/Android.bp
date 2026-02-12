@@ -1,0 +1,51 @@
+// Header library for v4l2vcodec
+cc_library_headers {
+    name: "v4l2vcodec_headers",
+    vendor: true,
+    export_include_dirs: [
+        "common",
+        "venc",
+    ],
+}
+
+// Shared library for libv4l2vcodec-ut
+cc_library_shared {
+    name: "libvenc",
+    srcs: [
+        "common/ut_v4l2.c",
+        "common/mtk_vcodec_optee_if.c",
+        "venc/mtk_venc_test.c",
+        "venc/mtk_venc_tlc_if.c",
+    ],
+    vendor: true,
+    cflags: [
+        "-D_FILE_OFFSET_BITS=64",
+        "-D__MULTI_THREAD",
+        "-D__UCLIBC__",
+        "-DSUPPORT_MTK_VENC",
+        "-DUSE_DMA_BUF_HEAP", // Added for kernel-5.10; remove if not applicable
+    ],
+    local_include_dirs: [
+        "common",  // For internal includes
+        "venc",
+    ],
+    export_include_dirs: [
+        "common",  // Exported to dependents like libdvrcore
+        "venc",
+    ],
+    include_dirs: [
+        "vendor/mediatek/proprietary/hardware/libvcodec_v3_aivlib/libvcodec_utility/mt8188/include",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libion_mtk",
+        "libion",
+        "liblog",
+    ],
+    header_libs: [
+//        "libvcodecdrv_headers",
+          "device_kernel_headers",
+    //    "v4l2vcodec_headers",
+    ],
+    compile_multilib: "64",
+}
