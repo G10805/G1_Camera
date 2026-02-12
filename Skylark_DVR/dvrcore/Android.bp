@@ -1,0 +1,98 @@
+// AIDL files
+filegroup {
+    name: "native_aidl",
+    srcs: [
+        "aidl/com/visteon/dvraidl/*.aidl",
+    ],
+    path: "aidl",
+}
+ 
+// AIDL interface definition
+aidl_interface {
+    name: "dvraidl",
+    unstable: true,
+    vendor_available: true,
+    local_include_dir: "aidl",
+    srcs: [":native_aidl"],
+    backend: {
+        java: {
+            enabled: true,
+            platform_apis: true,
+        },
+        cpp: {
+            enabled: true,
+        },
+    },
+}
+ 
+// Library for DVR core with AIDL integration
+cc_library {
+    name: "libdvrcore",
+ 
+    srcs: [
+        "DVR.cpp", // Source file with AIDL and threading logic
+    ],
+ 
+    vendor: true, // From existing libdvrcore
+ 
+    cflags: [
+        "-std=c++17", // For modern C++ features (threads, atomic)
+    ],
+ 
+    shared_libs: [
+        "libbinder",      // For Binder/AIDL support
+        "libcutils",      // For Binder utilities
+        "libutils",       // For Android utilities
+        "liblog",         // For logging
+        "dvraidl-cpp",    // Generated AIDL C++ stubs
+        "libc++",         // For C++ standard library
+        "libmdpconverter", // Assuming still needed for future MDP integration
+      	"libvenc", //encoder integration
+        "vendor.visteon.skylark.hardware.automotive.configuration-V1-ndk",
+        "android.hardware.automotive.vehicle@2.0",
+        "VehicleHalUtils",
+        "vendor.visteon.skylark.hardware.automotive.vehicle-V1-ndk",
+        "libdvrMetaData",
+	"libdvrEmbMetaData",
+	"libbinder_ndk",
+	"android.hardware.gnss-V2-ndk",
+        "android.hardware.gnss-V2-cpp",
+        "android.hardware.gnss@2.1",
+        "android.hardware.gnss@2.0",
+        "android.hardware.gnss@1.0",
+    ],
+
+ 
+    include_dirs: [
+        ".",                           // Current directory
+        "vendor/visteon/svs/deps/libmdpconverter", // For libmdpconverter headers
+        "vendor/visteon/svs/deps/libencoder/venc", //for encoder
+        "vendor/visteon/svs/deps/dvrMetaData",
+	"vendor/visteon/svs/deps/dvrEmbMetaData",
+	"packages/services/Car/cpp/vhal/client/include",
+        "vendor/mediatek/proprietary/hardware/libvcodec_v3_aivlib/libvcodec_utility/mt8188/include",
+        "vendor/visteon/svs/deps/libencoder/common",
+	"vendor/visteon/svs",
+	"packages/services/Car/cpp/car_binder_lib/largeParcelable/include",
+    ],
+ 
+    header_libs: [
+        "device_kernel_headers", // From existing libdvrcore
+//        "v4l2vcodec_headers",
+  //      "libvcodecdrv_headers",
+    ],
+
+  static_libs: [
+        "libmath",
+	"android.hardware.gnss@common-vts-lib",
+        "android.hardware.gnss@common-default-lib",
+        "android.hardware.gnss-V2-ndk",
+    ],
+
+ 
+    defaults: [
+        "libmdpframework_defaults", // From existing libdvrcore
+    ],
+ 
+    compile_multilib: "64", // From existing libdvrcore
+}

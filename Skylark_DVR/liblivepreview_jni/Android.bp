@@ -1,0 +1,25 @@
+cc_library_shared {
+   name: "liblivepreview_jni",
+   srcs: ["Livepreview_jni.cpp"],
+   cflags: [
+       "-std=c++17",
+       "-Wall",
+       "-Werror",
+   ],
+   shared_libs: [
+       "libbinder",
+       "libcutils",
+       "libutils",
+       "liblog",
+       "libandroid",
+ //      "libandroid_runtime",
+       "libnativewindow",
+       "dvraidl-cpp",   // vendor-side AIDL compiled library
+   ],
+   include_dirs: [
+       "system/extras/module_ndk_libs/libnativehelper/include_jni/",
+       ".",   //  local folder
+   ],
+   compile_multilib: "64",
+   stl: "c++_static",
+}

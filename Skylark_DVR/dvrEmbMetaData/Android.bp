@@ -1,0 +1,71 @@
+cc_prebuilt_library_shared {
+	name: "libopencv_world_local",
+	vendor: true,
+	srcs: ["external_libs/lib/arm64/libopencv_world_local.so"],
+	strip: {
+	none: true,
+},
+	check_elf_files: false,
+}
+
+cc_library_shared {
+	name: "libdvrEmbMetaData",
+	vendor: true,
+	srcs: ["DVREmbMetaDataClient.cpp"],
+
+	local_include_dirs: [
+        "*"
+	],
+
+	include_dirs:[
+	"vendor/mediatek/proprietary/hardware/mtkavm/libalgo/external/include/",
+	"vendor/visteon/svs/deps/dvrEmbMetaData/external_libs/lib/arm64",
+        "packages/services/Car/cpp/vhal/client/include",
+	"frameworks/native/include/",
+	"vendor/visteon/svs/", 
+    ],
+    static_libs: [
+        "libmath",
+    ],
+    shared_libs: ["liblog", "libutils", "libcutils","libopencv_world_local",
+],
+    header_libs: [
+        "device_kernel_headers",
+    ],
+
+    cppflags: [ "-Wall",
+        "-Wextra",
+    "-fexceptions",
+    "-frtti",
+    "-DDEBUG_FPS",
+    "-DnPRINT_VERBOSE",
+    "-DnALPHA_BLEND",
+    "-DSTATIC_MASK",
+    "-DnDUMP_FRAMES",
+    "-std=c++17",
+    "-W",
+    "-fpermissive",
+    "-Wno-error",
+    "-Wnon-virtual-dtor",
+    "-Wunused-parameter",
+    "-Wdeprecated-declarations",
+    "-Woverloaded-virtual",
+    "-Wreturn-type",
+    "-Wformat",
+    "-Wextra",
+    "-Wunused-variable",
+    "-Wextra-tokens",
+    "-Wmissing-declarations",
+    "-Wimplicit-fallthrough",
+    "-Wno-unused-parameter",
+    "-Wno-non-virtual-dtor",
+    "-Wno-overloaded-virtual",
+    "-Wsometimes-uninitialized",
+    "-Wsign-compare",
+    "-Waddress-of-packed-member",
+    "-DEGL_EGLEXT_PROTOTYPES",
+    "-DGL_GLEXT_PROTOTYPES",
+],
+rtti: true,
+compile_multilib: "64",
+}
